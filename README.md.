@@ -1,0 +1,42 @@
+VLESS-REALITY-SECURE
+
+Secure proxy infrastructure based on Xray-core, VLESS and REALITY.
+
+Features
+
+* VLESS protocol
+* REALITY transport security
+* UUID-based client authentication
+* Secure key management
+* Firewall configuration
+* Protected server access
+
+Project Structure
+
+VLESS-REALITY-SECURE/
+├── config/
+├── scripts/
+├── security/
+├── README.md
+└── .gitignore
+
+Security
+
+* Never commit private keys.
+* Never publish UUID credentials.
+* Restrict access to trusted clients.
+* Keep Xray-core updated.
+
+Status
+
+Development in progress.
+
+License
+
+MIVLESS-REALITY-SECURE/
+├── config/
+├── scripts/
+├── security/
+├── README.md
+└── .gitignore
+
