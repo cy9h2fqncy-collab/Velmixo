@@ -185,7 +185,32 @@
     </footer>
 
 <script>
-    function showMessage() {
+    
+<section class="services" id="contact">
+    <h2>Связаться с нами</h2>
+
+    <form id="contactForm">
+        <input
+            type="text"
+            id="name"
+            placeholder="Ваше имя"
+            required
+        >
+
+        <textarea
+            id="message"
+            placeholder="Ваше сообщение"
+            required
+        ></textarea>
+
+        <button type="submit" class="button">
+            Отправить
+        </button>
+    </form>
+
+    <p id="response"></p>
+</section>
+function showMessage() {
         document.getElementById("message").textContent =
             "Привет! Добро пожаловать в Velmixo! 🚀";
     }
