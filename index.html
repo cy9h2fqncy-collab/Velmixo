@@ -18,6 +18,7 @@
             font-family: Arial, sans-serif;
             background: #07152e;
             color: white;
+            transition: background 0.3s, color 0.3s;
         }
 
         header {
@@ -26,6 +27,8 @@
             justify-content: space-between;
             align-items: center;
             background: #0b1d3b;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         header h2 {
@@ -37,6 +40,10 @@
             color: white;
             text-decoration: none;
             margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #48a0ff;
         }
 
         .hero {
@@ -66,6 +73,7 @@
             text-decoration: none;
             cursor: pointer;
             font-size: 16px;
+            transition: background 0.3s;
         }
 
         .button:hover {
@@ -89,18 +97,19 @@
         }
 
         .card {
-    background: #10284c;
-    padding: 30px;
-    border-radius: 15px;
-    transition: all 0.3s ease;
-    border: 1px solid transparent;
-}
+            background: #10284c;
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+        }
 
-    .card:hover {
-    transform: translateY(-10px) scale(1.03);
-    border: 1px solid #2585ff;
-    box-shadow: 0 10px 30px rgba(37, 133, 255,   0.3);
-}
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            border: 1px solid #2585ff;
+            box-shadow: 0 10px 30px rgba(37, 133, 255, 0.3);
+        }
+
         .card h3 {
             color: #48a0ff;
             margin-bottom: 15px;
@@ -113,24 +122,29 @@
         }
 
         input, textarea {
-    width: 100%;
-    padding: 15px;
-    border-radius: 10px;
-    border: 1px solid #2585ff;
-    background: #10284c;
-    color: white;
-    font-size: 16px;
-    font-family: Arial, sans-serif;
-    display: block;
-}
+            width: 100%;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid #2585ff;
+            background: #10284c;
+            color: white;
+            font-size: 16px;
+            font-family: Arial, sans-serif;
+            display: block;
+        }
 
-textarea {
-    min-height: 120px;
-    resize: vertical;
-}
         textarea {
             min-height: 120px;
             resize: vertical;
+        }
+
+        form {
+            max-width: 500px;
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
         }
 
         #response, #result, #heroMessage {
@@ -143,10 +157,12 @@ textarea {
             text-align: center;
         }
 
+        .calculator h2 {
+            margin-bottom: 25px;
+        }
+
         .calculator input {
-            display: block;
             max-width: 300px;
-            width: 100%;
             margin: 15px auto;
         }
 
@@ -157,10 +173,66 @@ textarea {
             color: #a9bddb;
         }
 
+        /* Анимация карточек */
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Светлая тема */
+
+        body.light {
+            background: #f0f5ff;
+            color: #10284c;
+        }
+
+        body.light header,
+        body.light footer {
+            background: #dceaff;
+            color: #10284c;
+        }
+
+        body.light nav a {
+            color: #10284c;
+        }
+
+        body.light .hero {
+            background: linear-gradient(135deg, #dceaff, #a9d0ff);
+        }
+
+        body.light .hero p {
+            color: #23456d;
+        }
+
+        body.light .card {
+            background: white;
+            color: #10284c;
+        }
+
+        body.light .card p {
+            color: #34516f;
+        }
+
+        body.light input,
+        body.light textarea {
+            background: white;
+            color: #10284c;
+        }
+
+        body.light .calculator {
+            background: #e7f0ff;
+        }
+
         @media (max-width: 600px) {
             header {
                 flex-direction: column;
-                gap: 15px;
             }
 
             nav a {
@@ -171,56 +243,31 @@ textarea {
             .hero h1 {
                 font-size: 36px;
             }
+
+            .services {
+                padding: 50px 5%;
+            }
         }
-.fade-in {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-}
 
-.fade-in.show {
-    opacity: 1;
-    transform: translateY(body.light {
-    background: #f0f5ff;
-    color: #10284c;
-}
-
-body.light header,
-body.light footer {
-    background: #dceaff;
-    color: #10284c;
-}
-
-body.light .hero {
-    background: linear-gradient(135deg, #dceaff, #a9d0ff);
-}
-
-body.light .hero p {
-    color: #23456d;
-}
-
-body.light .card {
-    background: white;
-    color: #10284c;
-}
-
-body.light .card p {
-    color: #34516f;
-}
-
-body.light input,
-body.light textarea {
-    background: white;
-    color: #10284c;
-}</style>
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
+    <!-- ШАПКА -->
+
     <header>
-        <h2>Velmixo</h2><button class="button" onclick="toggleTheme()">
-    ☀️ / 🌙
-</button>
+        <h2>Velmixo</h2>
+
+        <button class="button" onclick="toggleTheme()">
+            ☀️ / 🌙
+        </button>
 
         <nav>
             <a href="#home">Главная</a>
@@ -229,7 +276,10 @@ body.light textarea {
         </nav>
     </header>
 
+    <!-- ГЛАВНАЯ -->
+
     <section class="hero" id="home">
+
         <h1>Добро пожаловать в Velmixo!</h1>
 
         <p>
@@ -242,44 +292,64 @@ body.light textarea {
         </button>
 
         <p id="heroMessage"></p>
+
     </section>
 
+    <!-- УСЛУГИ -->
+
     <section class="services" id="services">
+
         <h2>Наши услуги</h2>
 
         <div class="cards">
 
             <div class="card">
                 <h3>Веб-разработка</h3>
+
                 <p>
                     Создание современных
                     и удобных сайтов.
                 </p>
-                <a href="#contact" class="button">Заказать</a>
+
+                <a href="#contact" class="button">
+                    Заказать
+                </a>
             </div>
 
             <div class="card">
                 <h3>Приложения</h3>
+
                 <p>
                     Разработка цифровых
                     продуктов и приложений.
                 </p>
-                <a href="#contact" class="button">Заказать</a>
+
+                <a href="#contact" class="button">
+                    Заказать
+                </a>
             </div>
 
             <div class="card">
                 <h3>Технологии</h3>
+
                 <p>
                     Изучение и применение
                     современных технологий.
                 </p>
-                <a href="#contact" class="button">Заказать</a>
+
+                <a href="#contact" class="button">
+                    Заказать
+                </a>
             </div>
 
         </div>
+
     </section>
 
+    <!-- КАЛЬКУЛЯТОР -->
+
     <section class="calculator">
+
         <h2>Калькулятор Velmixo</h2>
 
         <input
@@ -298,10 +368,16 @@ body.light textarea {
             Сложить
         </button>
 
-        <p id="result">Результат появится здесь</p>
+        <p id="result">
+            Результат появится здесь
+        </p>
+
     </section>
 
+    <!-- КОНТАКТЫ -->
+
     <section class="services" id="contact">
+
         <h2>Связаться с нами</h2>
 
         <form id="contactForm">
@@ -326,17 +402,27 @@ body.light textarea {
         </form>
 
         <p id="response"></p>
+
     </section>
+
+    <!-- ПОДВАЛ -->
 
     <footer>
         © 2026 Velmixo. Все права защищены.
     </footer>
 
+    <!-- JAVASCRIPT -->
+
     <script>
+
+        // Кнопка приветствия
+
         function showMessage() {
             document.getElementById("heroMessage").textContent =
                 "Привет! Добро пожаловать в Velmixo! 🚀";
         }
+
+        // Калькулятор
 
         function calculate() {
             let a = Number(document.getElementById("num1").value);
@@ -347,6 +433,8 @@ body.light textarea {
             document.getElementById("result").textContent =
                 "Результат: " + sum;
         }
+
+        // Контактная форма
 
         const form = document.getElementById("contactForm");
 
@@ -359,22 +447,43 @@ body.light textarea {
                 "Спасибо, " + name + "! Мы рады вашему сообщению!";
 
             form.reset();
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-        }
-    });
-});
+        });
 
-document.querySelectorAll(".card").forEach(card => {
-    card.classList.add("fade-in");
-    observer.observe(card);
-});function toggleTheme() {
-    document.body.classList.toggle("light");
-}</script>
+        // Анимация карточек
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("show");
+                    observer.unobserve(entry.target);
+                }
+            });
+        });
+
+        document.querySelectorAll(".card").forEach(card => {
+            card.classList.add("fade-in");
+            observer.observe(card);
+        });
+
+        // Переключение темы
+
+        function toggleTheme() {
+            document.body.classList.toggle("light");
+
+            if (document.body.classList.contains("light")) {
+                localStorage.setItem("theme", "light");
+            } else {
+                localStorage.setItem("theme", "dark");
+            }
+        }
+
+        // Восстановление темы при открытии сайта
+
+        if (localStorage.getItem("theme") === "light") {
+            document.body.classList.add("light");
+        }
+
+    </script>
 
 </body>
 </html>
-
-
