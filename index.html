@@ -89,11 +89,18 @@
         }
 
         .card {
-            background: #10284c;
-            padding: 30px;
-            border-radius: 15px;
-        }
+    background: #10284c;
+    padding: 30px;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
 
+    .card:hover {
+    transform: translateY(-10px) scale(1.03);
+    border: 1px solid #2585ff;
+    box-shadow: 0 10px 30px rgba(37, 133, 255,   0.3);
+}
         .card h3 {
             color: #48a0ff;
             margin-bottom: 15px;
