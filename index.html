@@ -4,15 +4,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Velmixo</title>
+
+    <title>Velmixo — цифровые решения</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #07152e, #123b70);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+        }
+
+        h1 {
+            font-size: 58px;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        p {
+            font-size: 20px;
+            color: #c5d8f5;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background: #2585ff;
+            color: white;
+            border: none;
+            padding: 15px 32px;
+            border-radius: 30px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #55a1ff;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 40px;
+            }
+
+            p {
+                font-size: 17px;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Добро пожаловать в Velmixo!</h1>
+    <div class="container">
+        <h1>Velmixo</h1>
 
-    <p>Мы создаём современные цифровые решения.</p> 
+        <p>
+            Мы создаём современные цифровые решения.
+            Добро пожаловать в мир новых возможностей!
+        </p>
 
-    <button>Узнать больше</button>
+        <button>Узнать больше</button>
+    </div>
 
 </body>
 </html>
