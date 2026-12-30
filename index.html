@@ -7,7 +7,35 @@
 
     <title>Velmixo — цифровые решения</title>
 
-    <style>
+   
+form {
+    max-width: 500px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+input, textarea {
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #2585ff;
+    background: #10284c;
+    color: white;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+#response {
+    margin-top: 20px;
+    color: #48a0ff;
+}
+<style>
         * {
             margin: 0;
             padding: 0;
@@ -214,5 +242,20 @@ function showMessage() {
         document.getElementById("message").textContent =
             "Привет! Добро пожаловать в Velmixo! 🚀";
     }
-</script></body>
+</script> 
+<script>
+    const form = document.getElementById("contactForm");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const name = document.getElementById("name").value;
+
+        document.getElementById("response").textContent =
+            "Спасибо, " + name + "! Мы рады вашему сообщению!";
+
+        form.reset();
+    });
+</script>
+</body>
 </html>
