@@ -180,14 +180,47 @@ textarea {
 
 .fade-in.show {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(body.light {
+    background: #f0f5ff;
+    color: #10284c;
+}
+
+body.light header,
+body.light footer {
+    background: #dceaff;
+    color: #10284c;
+}
+
+body.light .hero {
+    background: linear-gradient(135deg, #dceaff, #a9d0ff);
+}
+
+body.light .hero p {
+    color: #23456d;
+}
+
+body.light .card {
+    background: white;
+    color: #10284c;
+}
+
+body.light .card p {
+    color: #34516f;
+}
+
+body.light input,
+body.light textarea {
+    background: white;
+    color: #10284c;
 }</style>
 </head>
 
 <body>
 
     <header>
-        <h2>Velmixo</h2>
+        <h2>Velmixo</h2><button class="button" onclick="toggleTheme()">
+    ☀️ / 🌙
+</button>
 
         <nav>
             <a href="#home">Главная</a>
@@ -337,7 +370,9 @@ const observer = new IntersectionObserver((entries) => {
 document.querySelectorAll(".card").forEach(card => {
     card.classList.add("fade-in");
     observer.observe(card);
-});</script>
+});function toggleTheme() {
+    document.body.classList.toggle("light");
+}</script>
 
 </body>
 </html>
