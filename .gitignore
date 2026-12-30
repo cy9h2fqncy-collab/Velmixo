@@ -1,0 +1,29 @@
+
+# Private credentials
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+
+# Local configuration
+config/local.json
+config/private.json
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+
+# Operating system
+.DS_Store
+Thumbs.db
