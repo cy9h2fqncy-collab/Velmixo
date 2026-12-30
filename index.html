@@ -172,7 +172,16 @@ textarea {
                 font-size: 36px;
             }
         }
-    </style>
+.fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.fade-in.show {
+    opacity: 1;
+    transform: translateY(0);
+}</style>
 </head>
 
 <body>
@@ -317,8 +326,18 @@ textarea {
                 "Спасибо, " + name + "! Мы рады вашему сообщению!";
 
             form.reset();
-        });
-    </script>
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".card").forEach(card => {
+    card.classList.add("fade-in");
+    observer.observe(card);
+});</script>
 
 </body>
 </html>
