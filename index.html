@@ -16,54 +16,107 @@
 
         body {
             font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #07152e, #123b70);
+            background: #07152e;
             color: white;
-            min-height: 100vh;
+        }
+
+        header {
+            padding: 25px 8%;
             display: flex;
-            justify-content: center;
+            justify-content: space-between;
             align-items: center;
+            background: #0b1d3b;
+        }
+
+        header h2 {
+            color: #48a0ff;
+            font-size: 26px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
             text-align: center;
-            padding: 20px;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #07152e, #164b87);
         }
 
-        .container {
-            max-width: 700px;
-        }
-
-        h1 {
-            font-size: 58px;
+        .hero h1 {
+            font-size: 48px;
             margin-bottom: 20px;
-            letter-spacing: 3px;
         }
 
-        p {
-            font-size: 20px;
+        .hero p {
             color: #c5d8f5;
-            line-height: 1.6;
+            font-size: 19px;
             margin-bottom: 30px;
         }
 
-        button {
+        .button {
+            display: inline-block;
             background: #2585ff;
             color: white;
-            border: none;
-            padding: 15px 32px;
+            padding: 15px 30px;
             border-radius: 30px;
-            font-size: 17px;
-            cursor: pointer;
+            text-decoration: none;
         }
 
-        button:hover {
-            background: #55a1ff;
+        .services {
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 32px;
+            margin-bottom: 35px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #10284c;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .card h3 {
+            color: #48a0ff;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #c5d8f5;
+            line-height: 1.6;
+        }
+
+        footer {
+            background: #0b1d3b;
+            padding: 25px;
+            text-align: center;
+            color: #a9bddb;
         }
 
         @media (max-width: 600px) {
-            h1 {
-                font-size: 40px;
+            header {
+                flex-direction: column;
+                gap: 15px;
             }
 
-            p {
-                font-size: 17px;
+            nav a {
+                margin: 0 7px;
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
             }
         }
     </style>
@@ -71,16 +124,65 @@
 
 <body>
 
-    <div class="container">
-        <h1>Velmixo</h1>
+    <header>
+        <h2>Velmixo</h2>
+
+        <nav>
+            <a href="#home">Главная</a>
+            <a href="#services">Услуги</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h1>Добро пожаловать в Velmixo!</h1>
 
         <p>
-            Мы создаём современные цифровые решения.
-            Добро пожаловать в мир новых возможностей!
+            Мы создаём современные цифровые решения
+            для будущего.
         </p>
 
-        <button>Узнать больше</button>
-    </div>
+        <a href="#services" class="button">
+            Наши услуги
+        </a>
+    </section>
+
+    <section class="services" id="services">
+
+        <h2>Наши направления</h2>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>Веб-разработка</h3>
+                <p>
+                    Создание современных
+                    и удобных сайтов.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Приложения</h3>
+                <p>
+                    Разработка цифровых
+                    продуктов и приложений.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Технологии</h3>
+                <p>
+                    Изучение и применение
+                    современных технологий.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 Velmixo. Все права защищены.
+    </footer>
 
 </body>
 </html>
